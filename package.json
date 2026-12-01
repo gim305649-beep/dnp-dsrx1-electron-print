@@ -1,0 +1,16 @@
+{
+  "name": "dnp-dsrx1-electron-print",
+  "version": "0.1.0",
+  "description": "Silent edge-to-edge photo printing from Electron on Windows (DNP DS-RX1 and other dye-sub printers)",
+  "license": "MIT",
+  "author": "Minseo Kim",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "electron": "^39.2.6",
+    "typescript": "^5.9.3"
+  }
+}
