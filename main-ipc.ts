@@ -5,8 +5,8 @@ import { ipcMain } from 'electron'
 import * as fs from 'node:fs'
 import * as os from 'node:os'
 import { join } from 'node:path'
-import { checkPrinter, clampCopies, printImage } from '../src/print'
-import { printWithElectron } from '../src/electron-fallback'
+import { checkPrinter, clampCopies, printImage } from './print'
+import { printWithElectron } from './electron-fallback'
 
 ipcMain.handle('print-photo', async (_event, payload) => {
   const { dataUrl, copies = 1, printerName = '', landscape = false } = payload || {}

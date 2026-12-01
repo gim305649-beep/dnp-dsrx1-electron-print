@@ -14,15 +14,15 @@ I couldn't find anything written about this, so I ended up skipping Chromium com
 
 | File | What it does |
 | --- | --- |
-| `src/print.ts` | `printImage()` prints a file through PowerShell + System.Drawing. `checkPrinter()` tells you if the printer is really there. |
-| `src/electron-fallback.ts` | `printWithElectron()` for when the PowerShell path fails. |
-| `scripts/print-image.ps1` | Same print logic as a standalone script, no Node needed. |
-| `scripts/printer-status.ps1` | Same status check as a standalone script, prints JSON. |
-| `examples/main-ipc.ts` | How I wire it into the Electron main process. |
+| `print.ts` | `printImage()` prints a file through PowerShell + System.Drawing. `checkPrinter()` tells you if the printer is really there. |
+| `electron-fallback.ts` | `printWithElectron()` for when the PowerShell path fails. |
+| `print-image.ps1` | Same print logic as a standalone script, no Node needed. |
+| `printer-status.ps1` | Same status check as a standalone script, prints JSON. |
+| `main-ipc.ts` | How I wire it into the Electron main process. |
 
 ## Usage
 
-Copy `src/` into your Electron main process code (it's two files, I didn't publish it to npm).
+Copy `print.ts` and `electron-fallback.ts` into your Electron main process code. I didn't publish it to npm.
 
 ```ts
 import { printImage, checkPrinter } from './print'
@@ -42,8 +42,8 @@ if (!res.success) await printWithElectron('C:\\photos\\sheet.jpg', { printerName
 Without Electron:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\print-image.ps1 -ImagePath C:\photos\sheet.jpg -PrinterName "DS-RX1" -Copies 2
-powershell -ExecutionPolicy Bypass -File .\scripts\printer-status.ps1
+powershell -ExecutionPolicy Bypass -File .\print-image.ps1 -ImagePath C:\photos\sheet.jpg -PrinterName "DS-RX1" -Copies 2
+powershell -ExecutionPolicy Bypass -File .\printer-status.ps1
 ```
 
 ## Things that cost me time

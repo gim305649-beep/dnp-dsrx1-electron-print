@@ -1,6 +1,6 @@
 <#
   Print an image edge-to-edge using the page size the printer driver reports (PageBounds).
-  Same logic as src/print.ts, for use without Node/Electron.
+  Same logic as print.ts, for use without Node/Electron.
 
   Example:
     powershell -ExecutionPolicy Bypass -File .\print-image.ps1 -ImagePath C:\photos\sheet.jpg -PrinterName "DS-RX1" -Copies 2

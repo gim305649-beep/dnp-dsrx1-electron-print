@@ -1,7 +1,7 @@
 <#
   Check whether a printer is really connected and working, as JSON.
   Windows says "ready" even when the printer is switched off, so this also checks
-  the USB device (PnP) and stuck jobs in the spooler. Same logic as checkPrinter() in src/print.ts.
+  the USB device (PnP) and stuck jobs in the spooler. Same logic as checkPrinter() in print.ts.
 
   Example:
     powershell -ExecutionPolicy Bypass -File .\printer-status.ps1
